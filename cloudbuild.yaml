@@ -30,3 +30,6 @@ steps:
 substitutions:
   _REGION: us-central1
   _REPO_NAME: gavio-repo
+
+options:
+  logging: CLOUD_LOGGING_ONLY
