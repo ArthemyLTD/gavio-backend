@@ -26,8 +26,6 @@ steps:
       # Mount secrets from Secret Manager
       - '--set-secrets'
       - 'AUTH_SECRET=AUTH_SECRET:latest,GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID:latest,GOOGLE_CLIENT_SECRET=GOOGLE_CLIENT_SECRET:latest'
-      - '--service-account'
-      - 'github-actions-deployer@$PROJECT_ID.iam.gserviceaccount.com'
 
 substitutions:
   _REGION: europe-west2
