@@ -1,6 +1,8 @@
 import express from 'express';
 import { ExpressAuth } from '@auth/express';
 import Google from '@auth/express/providers/google';
+import { FirestoreAdapter } from '@auth/firebase-adapter';
+import { db } from '../config/firebase.js';
 
 const router = express.Router();
 
@@ -12,8 +14,8 @@ const authConfig = {
     }),
   ],
   trustHost: true, // Required for secure deployment (e.g. proxy, Cloud Run)
-  // Optional: Add Firebase Adapter for saving users to Firestore
-  // adapter: FirestoreAdapter(db)
+  adapter: FirestoreAdapter(db),
+  secret: process.env.AUTH_SECRET,
 };
 
 // Mount Auth.js routes directly

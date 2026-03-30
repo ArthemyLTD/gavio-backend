@@ -63,3 +63,4 @@ typings
 *.njsproj
 *.sln
 *.swp
+service-account.json
